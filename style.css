@@ -289,3 +289,41 @@ button:focus-visible,.cell:focus-visible{outline:3px solid #fff2a8;outline-offse
   .field { width: min(100%, calc(100svh - 276px)); }
   .side-panel { grid-template-rows: minmax(220px, auto) minmax(220px, auto); }
 }
+
+
+/* Reference grass artwork: broad overlapping leaves, not thin grass blades */
+.cell::before,
+.cell::after {
+  content: "";
+  position: absolute;
+  bottom: -10%;
+  width: 43%;
+  height: 66%;
+  background: #8acb70;
+  border-radius: 100% 0 100% 0;
+  opacity: .34;
+  clip-path: none;
+  z-index: 1;
+}
+.cell::before {
+  left: 18%;
+  transform: rotate(-28deg);
+}
+.cell::after {
+  left: 49%;
+  right: auto;
+  background: #b1d77a;
+  transform: rotate(28deg);
+}
+.cell.player::before,
+.cell.player::after {
+  opacity: .12;
+}
+.cell.shake-green::before,
+.cell.shake-green::after,
+.cell.shake-red::before,
+.cell.shake-red::after,
+.cell.shake-gold::before,
+.cell.shake-gold::after {
+  opacity: .18;
+}
