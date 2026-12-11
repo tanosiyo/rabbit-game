@@ -200,7 +200,7 @@
     bestChain=Math.max(bestChain,chain);
     const newRecord = points > highScore || bestChain > records.bestChain;
     if(points > highScore) highScore = points;
-    records.highScore = Math.max(records.highScore, highScore);
+    records.highScore = Math.max(0, Math.max(records.highScore, highScore));
     records.bestChain = Math.max(records.bestChain, bestChain);
     if(newRecord) saveRecords();
     shakes.delete(key(pos.x,pos.y));
