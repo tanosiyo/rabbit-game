@@ -289,3 +289,64 @@ button:focus-visible,.cell:focus-visible{outline:3px solid #fff2a8;outline-offse
   .field { width: min(100%, calc(100svh - 276px)); }
   .side-panel { grid-template-rows: minmax(220px, auto) minmax(220px, auto); }
 }
+
+
+/* 参考画像の草むらタイル表現 */
+.cell {
+  border: 2px solid #568b5d;
+  border-radius: 5px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.10), transparent 42%),
+    linear-gradient(180deg, #4b8954 0%, #3d7948 58%, #32683e 100%);
+  box-shadow: inset 0 1px 2px rgba(210,255,190,.18), inset 0 -2px 3px rgba(8,40,20,.18);
+}
+.cell:before {
+  content: "";
+  position: absolute;
+  width: 76%;
+  height: 67%;
+  left: 12%;
+  bottom: -9%;
+  border-radius: 0;
+  background: #8acb70;
+  clip-path: polygon(0 100%, 12% 48%, 23% 100%, 39% 18%, 48% 100%, 65% 35%, 74% 100%, 91% 52%, 100% 100%);
+  opacity: .42;
+  transform: none;
+}
+.cell:after {
+  content: "";
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  right: -2%;
+  bottom: -8%;
+  border-radius: 0;
+  background: #b1d77a;
+  clip-path: polygon(0 100%, 18% 56%, 30% 100%, 50% 12%, 61% 100%, 78% 43%, 90% 100%, 100% 70%, 100% 100%);
+  opacity: .30;
+  transform: none;
+}
+.cell.player {
+  background: linear-gradient(145deg,#d8a34e,#a66b31);
+  border: 2px solid #f1c477;
+  box-shadow: inset 0 1px 3px rgba(255,240,180,.35), 0 0 8px rgba(255,196,100,.35);
+}
+.cell.player:before,.cell.player:after { opacity: .12; }
+.cell.shake-green {
+  background: linear-gradient(145deg,#8edb78,#4d9c5a);
+  border: 2px solid #c7f7ad;
+  box-shadow: 0 0 14px rgba(116,215,123,.75), inset 0 0 8px rgba(235,255,210,.3);
+}
+.cell.shake-red {
+  background: linear-gradient(145deg,#e47a6b,#a94843);
+  border: 2px solid #ffb0a5;
+  box-shadow: 0 0 14px rgba(238,98,89,.75);
+}
+.cell.shake-gold {
+  background: linear-gradient(145deg,#fff0a2,#c99a32);
+  border: 2px solid #fff8d3;
+  box-shadow: 0 0 20px rgba(255,226,138,.9);
+}
+.cell.shake-green:before,.cell.shake-green:after,
+.cell.shake-red:before,.cell.shake-red:after,
+.cell.shake-gold:before,.cell.shake-gold:after { opacity: .18; }
