@@ -327,3 +327,51 @@ button:focus-visible,.cell:focus-visible{outline:3px solid #fff2a8;outline-offse
 .cell.shake-gold::after {
   opacity: .18;
 }
+
+
+/* Reference screenshot: small grass tufts along the bottom of every field tile */
+.cell::before,
+.cell::after {
+  content: "";
+  position: absolute;
+  display: block;
+  left: 5%;
+  right: auto;
+  bottom: 0;
+  width: 90%;
+  height: 39%;
+  border-radius: 0;
+  opacity: .48;
+  transform: none;
+  background: #9bd77b;
+  clip-path: polygon(
+    0 100%, 4% 45%, 9% 100%, 14% 18%, 20% 100%,
+    27% 38%, 33% 100%, 40% 5%, 47% 100%,
+    54% 31%, 60% 100%, 67% 12%, 74% 100%,
+    81% 38%, 87% 100%, 93% 22%, 100% 100%
+  );
+  z-index: 1;
+}
+.cell::after {
+  left: 9%;
+  bottom: -1%;
+  width: 82%;
+  height: 27%;
+  opacity: .28;
+  background: #c0e78b;
+  clip-path: polygon(
+    0 100%, 7% 42%, 13% 100%, 22% 12%, 29% 100%,
+    39% 38%, 47% 100%, 57% 8%, 65% 100%,
+    75% 35%, 83% 100%, 92% 18%, 100% 100%
+  );
+}
+.cell.player::before,
+.cell.player::after,
+.cell.shake-green::before,
+.cell.shake-green::after,
+.cell.shake-red::before,
+.cell.shake-red::after,
+.cell.shake-gold::before,
+.cell.shake-gold::after {
+  opacity: .22;
+}
