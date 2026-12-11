@@ -61,7 +61,7 @@
         if(player.x===x && player.y===y) cell.classList.add("player");
         const mark = document.createElement("span");
         mark.className = "mark";
-        if(player.x===x && player.y===y) mark.textContent = "🧑";
+        if(player.x===x && player.y===y) mark.textContent = "🦁";
         else if(type==="green") mark.textContent = "〰";
         else if(type==="red") mark.textContent = "〰";
         else if(type==="gold") mark.textContent = "✦";
