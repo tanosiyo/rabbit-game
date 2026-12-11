@@ -128,14 +128,17 @@
       }
       const chosen=ring[Math.floor(Math.random()*ring.length)];
       if(!inBounds(chosen.x,chosen.y)) continue;
+      const type = chooseType();
       shakes.set(key(chosen.x,chosen.y),{
-        type: chooseType(),
+        type,
         distance,
-        // 端・角では距離別の通常確率を使わず、約3回に1回失敗する補正を適用。
-        // 光る草むらも例外にせず、端・角なら67%を優先する。
-        continuationRate: isEdgeOrCorner(chosen.x,chosen.y)
-          ? edgeCornerContinuationRate
-          : (rates[distance] ?? captureDistanceRates[distance])
+        // 光る草むらは場所や距離に関係なく連鎖継続100%。
+        // 端・角の67%補正は緑・赤の草むらにのみ適用する。
+        continuationRate: type === "gold"
+          ? 100
+          : (isEdgeOrCorner(chosen.x,chosen.y)
+              ? edgeCornerContinuationRate
+              : (rates[distance] ?? captureDistanceRates[distance]))
       });
     }
     say(source === "manual" ? "手動で草むらを全て再抽選したよ。連鎖数は維持されるよ。" : "捕獲後、草むらを全てリセットして新しく配置したよ。");
